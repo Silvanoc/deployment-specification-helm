@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://linkml.io/linkml-model/linkml_model/jsonschema/meta.schema.json
+id: https://specification.margo.org/deployment/helm-application
+name: HelmApplicationDescription
+title: Application Description Schema
+annotations:
+  margo_optional_typed_nonnull: "true"
+description: Schema for defining Helm deployment profiles.
+version: "1.0"
+prefixes:
+  linkml: https://w3id.org/linkml/
+  margo: https://specification.margo.org/
+  margo-common: https://raw.githubusercontent.com/Silvanoc/margo-specification/externalize-component-specs/model/
+imports:
+  - linkml:types
+  - margo-common:application-description.linkml
+  - margo-common:oci-component-properties.linkml
+default_prefix: margo
+
+classes:
+  HelmDeploymentProfile:
+    is_a: DeploymentProfile
+    extra_slots:
+      allowed: false
+    slot_usage:
+      key:
+        equals_string: margo.org/deployment/helm
+      components:
+        range: HelmComponent
+  HelmComponent:
+    is_a: Component
+    extra_slots:
+      allowed: false
+    slot_usage:
+      properties:
+        range: HelmComponentProperties
+  HelmComponentProperties:
+    is_a: OCIComponentProperties
